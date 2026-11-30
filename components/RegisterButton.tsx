@@ -171,14 +171,14 @@ export function RegisterButton(p: Props) {
                 <div className="row2">
                   <div className="field">
                     <label htmlFor={`ph-${p.targetId}`}>WhatsApp number</label>
-                    <input id={`ph-${p.targetId}`} name="phone" type="tel" autoComplete="tel" inputMode="tel" />
+                    <input id={`ph-${p.targetId}`} name="phone" required type="tel" autoComplete="tel" inputMode="tel" />
                   </div>
                   <div className="field">
-                    <label htmlFor={`em-${p.targetId}`}>Email</label>
+                    <label htmlFor={`em-${p.targetId}`}>Email (optional)</label>
                     <input id={`em-${p.targetId}`} name="email" type="email" autoComplete="email" />
                   </div>
                 </div>
-                <p className="small muted">Give at least one, so we can send your confirmation.</p>
+                <p className="small muted">We will add you to the class WhatsApp group, where all updates are shared.</p>
               </>
             )}
             {stage.kind === "error" && <p className="notice">{stage.message}</p>}

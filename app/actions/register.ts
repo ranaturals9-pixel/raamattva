@@ -47,7 +47,7 @@ export async function startRegistration(raw: RegisterInput): Promise<RegisterRes
   const email = input.email ? input.email.toLowerCase() : null;
   if (input.phone && !phone) return { ok: false, error: "Please enter a valid mobile number." };
   if (email && !z.string().email().safeParse(email).success) return { ok: false, error: "Please enter a valid email address." };
-  if (!phone && !email) return { ok: false, error: "Please give a WhatsApp number or an email so we can send your confirmation." };
+  if (!phone) return { ok: false, error: "Please enter your WhatsApp number so we can add you to the class group." };
 
   const db = createAdminClient();
   const table = input.targetType === "session" ? "sessions" : "courses";
