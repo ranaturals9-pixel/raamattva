@@ -34,21 +34,15 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
               rows={[
                 ["WhatsApp", wa ? <a href={`https://wa.me/${wa.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer">{wa}</a> : <Tbc />],
                 ["Email", v("contact.email") ? <a href={`mailto:${v("contact.email")}`}>{v("contact.email")}</a> : <Tbc />],
-                ["Address", v("contact.address") ?? <Tbc />],
-                ["Instagram", link("social.instagram")],
+                ["Instagram", v("social.instagram") ? (
+                  <a href={v("social.instagram")!} target="_blank" rel="noopener noreferrer">
+                    @{v("social.instagram")!.replace(/\/+$/, "").split("/").pop()}
+                  </a>
+                ) : <Tbc />],
                 ["YouTube", link("social.youtube")],
                 ["Facebook", link("social.facebook")],
               ]}
             />
-            {v("contact.map_url") ? (
-              <a className="btn ghost" href={v("contact.map_url")!} target="_blank" rel="noopener noreferrer">
-                Open in Google Maps
-              </a>
-            ) : (
-              <div className="slot">
-                <b>Location</b>A map link will be added once the venue is confirmed.
-              </div>
-            )}
           </div>
           <EnquiryForm topic={topic} order={order} message={course ? `I would like to know about ${course.slice(0, 80)}: the next batch, dates and fee.` : undefined} />
         </div>
