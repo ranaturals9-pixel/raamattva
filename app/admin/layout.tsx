@@ -10,7 +10,7 @@ const NAV: { href: string; label: string; admin?: boolean }[] = [
   { href: "/admin/registrations", label: "Registrations" },
   { href: "/admin/orders", label: "Orders" },
   { href: "/admin/enquiries", label: "Enquiries" },
-  { href: "/admin/sessions", label: "Sessions & events" },
+  { href: "/admin/sessions", label: "Sessions" },
   { href: "/admin/courses", label: "Courses" },
   { href: "/admin/products", label: "Products" },
   { href: "/admin/recordings", label: "Recordings" },

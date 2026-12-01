@@ -28,7 +28,7 @@ export default async function CoursePage({ params }: Props) {
   const { course: c, modules, faqs, kit } = data;
   const state = registrationState(c);
   const related = sessions.filter((s) => s.course_id === c.id);
-  const format = c.format === "online" ? "Online" : c.format === "in_person" ? "In person" : c.format === "hybrid" ? "Online and in person" : null;
+  const format = c.format === "online" ? "Online" : c.format === "in_person" ? "In person" : c.format === "hybrid" ? "Online and in person" : c.format === "recorded" ? "Recorded (watch any time)" : null;
   const dates = c.starts_on ? `${istDate(`${c.starts_on}T00:00:00+05:30`)}${c.ends_on ? ` to ${istDate(`${c.ends_on}T00:00:00+05:30`)}` : ""}` : null;
 
   return (

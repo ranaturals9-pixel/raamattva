@@ -41,6 +41,7 @@ const FORMAT: Option[] = [
   { value: "online", label: "Online" },
   { value: "in_person", label: "In person" },
   { value: "hybrid", label: "Online and in person" },
+  { value: "recorded", label: "Recorded (watch any time)" },
 ];
 const TOPIC: Option[] = [
   { value: "hanuman", label: "Hanuman Saadhna" },
@@ -124,7 +125,7 @@ export const ENTITIES: Record<string, EntityConfig> = {
   sessions: {
     key: "sessions",
     table: "sessions",
-    label: "Sessions & events",
+    label: "Sessions",
     singular: "session",
     orderBy: ["starts_at", false],
     listColumns: [

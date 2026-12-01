@@ -8,7 +8,7 @@ import type { Course } from "@/lib/types";
 import type { ProductCard as ProductCardData, SessionWithSeats } from "@/lib/data";
 
 const fmtLabel = (f: string | null, lang: Lang) =>
-  f === "online" ? t("online", lang) : f === "in_person" ? t("in_person", lang) : f === "hybrid" ? t("hybrid", lang) : null;
+  f === "online" ? t("online", lang) : f === "recorded" ? t("recorded", lang) : f === "in_person" ? t("in_person", lang) : f === "hybrid" ? t("hybrid", lang) : null;
 
 export function FeeTag({ isFree, fee, lang }: { isFree: boolean | null; fee: number | null; lang: Lang }) {
   if (isFree) return <span className="tag free">{t("free", lang)}</span>;
@@ -40,17 +40,23 @@ export function CourseCard({ c, lang }: { c: Course; lang: Lang }) {
 
 export function SessionCard({ s, lang }: { s: SessionWithSeats; lang: Lang }) {
   const state = registrationState(s, s.capacity ? s.seats_left : null);
-  const when = s.starts_at ? `${istDate(s.starts_at, lang)} · ${istTime(s.starts_at, lang)}` : s.recurrence_text ?? null;
+  const recorded = s.format === "recorded";
+  const when = recorded ? "Watch any time" : s.starts_at ? `${istDate(s.starts_at, lang)} · ${istTime(s.starts_at, lang)}` : s.recurrence_text ?? null;
   const summary: [string, string][] = [
     ["When", when ?? "Date to be announced"],
     ["Format", fmtLabel(s.format, lang) ?? ""],
   ];
-  if (s.format !== "online" && (s.city || s.venue)) summary.push(["Venue", [s.venue, s.city].filter(Boolean).join(", ")]);
+  if (s.format !== "online" && !recorded && (s.city || s.venue)) summary.push(["Venue", [s.venue, s.city].filter(Boolean).join(", ")]);
   const day = s.starts_at ? istDay(s.starts_at) : null;
   return (
     <article id={s.slug} className="card session" data-fee={s.is_free ? "free" : s.is_free === false ? "paid" : "tbc"} data-format={s.format} data-audience={s.audience}>
       <div className="date">
-        {day ? (
+        {recorded ? (
+          <>
+            <b>Watch</b>
+            <span>any time</span>
+          </>
+        ) : day ? (
           <>
             <b>{day.day}</b>
             <span>{day.month}</span>
@@ -75,13 +81,17 @@ export function SessionCard({ s, lang }: { s: SessionWithSeats; lang: Lang }) {
         </div>
         <h3>{pick(s.title_en, s.title_hi, lang)}</h3>
         <dl>
-          <dt>Time</dt>
-          <dd>{s.starts_at ? istTime(s.starts_at, lang) : <Tbc />}</dd>
+          {!recorded && (
+            <>
+              <dt>Time</dt>
+              <dd>{s.starts_at ? istTime(s.starts_at, lang) : <Tbc />}</dd>
+            </>
+          )}
           <dt>Duration</dt>
           <dd>{duration(s.duration_minutes) ?? <Tbc />}</dd>
           <dt>Facilitator</dt>
           <dd>{s.facilitator ?? <Tbc />}</dd>
-          {s.format !== "online" && (
+          {s.format !== "online" && !recorded && (
             <>
               <dt>Venue</dt>
               <dd>{s.venue || s.city ? [s.venue, s.city].filter(Boolean).join(", ") : <Tbc>To be announced</Tbc>}</dd>
@@ -94,7 +104,7 @@ export function SessionCard({ s, lang }: { s: SessionWithSeats; lang: Lang }) {
             </>
           ) : null}
           <dt>Recording</dt>
-          <dd>{s.recording_available === null ? <Tbc /> : s.recording_available ? "Shared with registered participants" : "No recording"}</dd>
+          <dd>{recorded ? "Watch in your account after registering" : s.recording_available === null ? <Tbc /> : s.recording_available ? "Shared with registered participants" : "No recording"}</dd>
         </dl>
         {s.course_slug && (
           <p className="small">

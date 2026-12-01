@@ -74,7 +74,7 @@ export function Footer({ content }: { content: SiteContent }) {
             <Link href="/about">About the Vidya Peeth</Link>
             <Link href="/gurukul">Gurukul for children</Link>
             <Link href="/courses">Courses</Link>
-            <Link href="/sessions">Sessions &amp; Events</Link>
+            <Link href="/sessions">Sessions</Link>
             <Link href="/wisdom">Wisdom &amp; Resources</Link>
           </div>
           <div>

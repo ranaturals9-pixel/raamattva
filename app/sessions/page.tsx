@@ -8,19 +8,21 @@ import { PageHead } from "@/components/ui";
 
 export const revalidate = 60;
 export const metadata: Metadata = {
-  title: "Sessions and Events",
-  description: "Upcoming free and paid satsangs, gatherings, workshops and programmes at Raamattva Vidya Peeth, in India Standard Time.",
+  title: "Sessions",
+  description: "Free and paid sessions with Swami Ananta Giri at Raamattva Vidya Peeth: recorded sessions to watch any time, and live sessions online.",
 };
 
 export default async function Sessions() {
-  const [lang, sessions] = await Promise.all([getLang(), getSessions()]);
+  const [lang, all] = await Promise.all([getLang(), getSessions()]);
+  // Gurukul sessions are listed on the Gurukul page, not here.
+  const sessions = all.filter((s) => s.audience !== "children");
   return (
     <>
       <PageHead
-        eyebrow="सत्र · Sessions & Events"
-        title="Upcoming sessions and events"
-        lede="Satsangs, gatherings, workshops and multi-session programmes, both free and paid. All times are shown in India Standard Time (IST)."
-        crumbs={[{ label: "Sessions & Events" }]}
+        eyebrow="सत्र · Sessions"
+        title="Sessions with Swamiji"
+        lede="Free and paid sessions. Most are recorded, so you can watch them any time; some are held live. Times for live sessions are shown in India Standard Time (IST)."
+        crumbs={[{ label: "Sessions" }]}
       />
       <section className="band">
         <div className="wrap">
@@ -30,8 +32,7 @@ export default async function Sessions() {
               emptyText="No sessions match these filters yet."
               groups={[
                 { key: "fee", label: "Fee", options: [{ value: "free", label: "Free" }, { value: "paid", label: "Paid" }] },
-                { key: "format", label: "Format", options: [{ value: "online", label: "Online" }, { value: "in_person", label: "In person" }] },
-                { key: "audience", label: "For", options: [{ value: "adults", label: "Adults" }, { value: "children", label: "Children" }] },
+                { key: "format", label: "Format", options: [{ value: "recorded", label: "Recorded" }, { value: "online", label: "Live online" }, { value: "in_person", label: "In person" }] },
               ]}
             >
               {sessions.map((s) => (
@@ -59,8 +60,8 @@ export default async function Sessions() {
               <p className="muted">Pay securely by UPI, card or net banking. Your seat is confirmed, and your confirmation sent, only after the payment succeeds.</p>
             </div>
             <div className="card stack">
-              <h3>Meeting links</h3>
-              <p className="muted">Links for online sessions are shared only with registered participants, in their confirmation and in their account.</p>
+              <h3>Recorded and live sessions</h3>
+              <p className="muted">Recorded sessions appear in your account as soon as you register, to watch any time. For live sessions, the joining link is shared only with registered participants, in their account.</p>
             </div>
             <div className="card stack">
               <h3>Cancellation and rescheduling</h3>

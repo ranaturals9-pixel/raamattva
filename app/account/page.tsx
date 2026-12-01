@@ -124,13 +124,17 @@ export default async function Account({ searchParams }: { searchParams: Promise<
                         {s.starts_at ? `${istDate(s.starts_at)} · ${istTime(s.starts_at)}` : s.recurrence_text ?? "Date to be announced"}
                         {s.duration_minutes ? ` · ${duration(s.duration_minutes)}` : ""}
                       </p>
-                      {s.format !== "online" && (s.venue || s.city) && <p className="small">Venue: {[s.venue, s.city].filter(Boolean).join(", ")}</p>}
+                      {s.format !== "online" && s.format !== "recorded" && (s.venue || s.city) && <p className="small">Venue: {[s.venue, s.city].filter(Boolean).join(", ")}</p>}
                       {link?.meeting_link ? (
                         <a className="btn primary small" style={{ justifySelf: "start" }} href={link.meeting_link} target="_blank" rel="noopener noreferrer">
                           Join session
                         </a>
                       ) : (
-                        s.format !== "in_person" && <p className="small muted">The joining link will appear here before the session.</p>
+                        s.format === "recorded" ? (
+                          <p className="small muted">Watch it under Recordings below.</p>
+                        ) : (
+                          s.format !== "in_person" && <p className="small muted">The joining link will appear here before the session.</p>
+                        )
                       )}
                       {link?.meeting_note && <p className="small muted">{link.meeting_note}</p>}
                     </div>

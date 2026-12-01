@@ -1,6 +1,6 @@
 export type PublishStatus = "draft" | "published" | "archived";
 export type Audience = "adults" | "children" | "everyone";
-export type Format = "online" | "in_person" | "hybrid";
+export type Format = "online" | "in_person" | "hybrid" | "recorded";
 export type SessionKind = "one_time" | "recurring" | "workshop" | "satsang" | "programme";
 export type UserRole = "student" | "editor" | "admin";
 

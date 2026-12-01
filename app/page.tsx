@@ -100,17 +100,17 @@ export default async function Home() {
           <div className="head row">
             <div className="stack">
               <p className="eyebrow">Free and paid</p>
-              <h2>Upcoming sessions</h2>
+              <h2>Sessions</h2>
             </div>
             <Link className="btn ghost small" href="/sessions">
-              Full schedule
+              All sessions
             </Link>
           </div>
           <div className="sessions">
-            {sessions.slice(0, 3).map((s) => (
+            {sessions.filter((s) => s.audience !== "children").slice(0, 3).map((s) => (
               <SessionCard key={s.id} s={s} lang={lang} />
             ))}
-            {!sessions.length && <div className="card empty">New sessions will be announced here.</div>}
+            {!sessions.some((s) => s.audience !== "children") && <div className="card empty">New sessions will be announced here.</div>}
           </div>
         </div>
       </section>
