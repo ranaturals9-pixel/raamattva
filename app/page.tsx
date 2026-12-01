@@ -20,7 +20,7 @@ export default async function Home() {
           <p className="tagline">{c("home.tagline", "Rooted in Wisdom. Growing in Awareness.")}</p>
           <p className="lede">{c("home.intro")}</p>
           <div className="ctas">
-            <Link className="btn primary" href="/courses">
+            <Link className="btn primary" href="/registrations">
               {t("explore_courses", lang)}
             </Link>
             <Link className="btn ghost" href="/sessions">

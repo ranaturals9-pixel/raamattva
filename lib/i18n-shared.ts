@@ -21,7 +21,7 @@ const dict = {
   sign_out: ["Sign out", "साइन आउट"],
   cart: ["Cart", "कार्ट"],
   founded: ["Founded by Swami Ananta Giri", "स्वामी अनंत गिरि द्वारा स्थापित"],
-  explore_courses: ["Explore Courses", "पाठ्यक्रम देखें"],
+  explore_courses: ["Register Now", "पंजीकरण करें"],
   view_sessions: ["View Upcoming Sessions", "आगामी सत्र देखें"],
   tbc: ["To be confirmed", "पुष्टि होनी है"],
   register: ["Register", "पंजीकरण करें"],
