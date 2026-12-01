@@ -41,8 +41,8 @@ export default async function Home() {
         <div className="wrap">
           <div className="head">
             <p className="eyebrow">Two paths of learning</p>
-            <h2>For children, and for adult seekers</h2>
-            <p className="lede">The Gurukul is for children and young learners. Courses are designed for adults. Each has its own registration.</p>
+            <h2>One tradition, for every stage of life</h2>
+            <p className="lede">Courses for adults who wish to deepen their practice, and a Gurukul where children grow with our values and stories.</p>
           </div>
           <div className="grid g2">
             <div className="card pillar">
