@@ -43,7 +43,8 @@ export function CartButton({ label }: { label: string }) {
 export function MainNav({ items, extra }: { items: { href: string; label: string }[]; extra: { href: string; label: string } }) {
   const [open, setOpen] = useState(false);
   const path = usePathname();
-  const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+  const active = (href: string) =>
+    href === "/" ? path === "/" : path.startsWith(href) || (href === "/registrations" && (path.startsWith("/courses") || path.startsWith("/gurukul")));
   return (
     <>
       <div className="header-nav">

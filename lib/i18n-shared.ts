@@ -10,6 +10,7 @@ const dict = {
   nav_about: ["About", "परिचय"],
   nav_gurukul: ["Gurukul", "गुरुकुल"],
   nav_courses: ["Courses", "पाठ्यक्रम"],
+  nav_registrations: ["Registrations", "पंजीकरण"],
   nav_sessions: ["Sessions & Events", "सत्र एवं कार्यक्रम"],
   nav_shop: ["Shop", "दुकान"],
   nav_wisdom: ["Wisdom", "ज्ञान"],

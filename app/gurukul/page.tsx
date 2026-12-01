@@ -34,7 +34,7 @@ export default async function Gurukul() {
         eyebrow="गुरुकुल · Gurukul"
         title="Gurukul for children and young learners"
         lede="The Gurukul helps children grow in devotion, values and awareness in a joyful, age-appropriate way. Children join a two-hour online workshop every weekend, and from time to time we hold offline workshops in different cities."
-        crumbs={[{ label: "Gurukul" }]}
+        crumbs={[{ href: "/registrations", label: "Registrations" }, { label: "Gurukul" }]}
       >
         <div className="tags">
           <span className="tag kids">For children and young learners</span>

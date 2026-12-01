@@ -12,8 +12,7 @@ export function Header({ lang, signedIn }: { lang: Lang; signedIn: boolean }) {
   const items = [
     { href: "/", label: t("nav_home", lang) },
     { href: "/about", label: t("nav_about", lang) },
-    { href: "/gurukul", label: t("nav_gurukul", lang) },
-    { href: "/courses", label: t("nav_courses", lang) },
+    { href: "/registrations", label: t("nav_registrations", lang) },
     { href: "/sessions", label: t("nav_sessions", lang) },
     { href: "/shop", label: t("nav_shop", lang) },
     { href: "/wisdom", label: t("nav_wisdom", lang) },

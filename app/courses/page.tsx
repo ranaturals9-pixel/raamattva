@@ -24,7 +24,7 @@ export default async function Courses() {
             <Link href="/gurukul">Gurukul</Link>.
           </>
         }
-        crumbs={[{ label: "Courses" }]}
+        crumbs={[{ href: "/registrations", label: "Registrations" }, { label: "Courses" }]}
       >
         <div className="tags">
           <span className="tag adults">For adults</span>
