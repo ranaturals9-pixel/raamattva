@@ -117,6 +117,10 @@ html[lang="hi"] .tagline{font-family:var(--f-deva)}
 .arch .ph-label{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:.8rem;color:var(--muted);padding-inline:16px}
 .arch svg.illus{width:62%;height:auto}
 .hero .arch{max-width:420px;justify-self:center}
+.hero-photo{margin:0;width:100%;max-width:420px;justify-self:center;display:grid;gap:14px}
+.hero-photo figcaption{text-align:center;display:grid;gap:2px}
+.hero-photo figcaption b{font-family:var(--f-display);font-weight:400;font-size:1.15rem;color:var(--gold-ink)}
+.hero-photo figcaption span{font-size:.85rem;color:var(--muted);letter-spacing:.04em}
 
 /* placeholders */
 .tbc{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:600;color:var(--gold-ink);background:color-mix(in srgb,var(--tint) 70%,var(--surface));border:1px dashed var(--gold);border-radius:999px;padding:1px 10px;white-space:nowrap}

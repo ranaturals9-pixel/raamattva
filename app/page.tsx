@@ -28,7 +28,13 @@ export default async function Home() {
             </Link>
           </div>
         </div>
-        <Photo path={content["home.hero_path"]?.en} alt="Raamattva Vidya Peeth" placeholder="the Vidya Peeth or a moment of practice" illustrate priority />
+        <figure className="hero-photo">
+          <Photo path={content["home.hero_path"]?.en} alt="Swami Ananta Giri, founder of Raamattva Vidya Peeth" placeholder="the Vidya Peeth or a moment of practice" illustrate priority />
+          <figcaption>
+            <b>Swami Ananta Giri</b>
+            <span>Founder, Raamattva Vidya Peeth</span>
+          </figcaption>
+        </figure>
       </div>
 
       <section className="band alt">
